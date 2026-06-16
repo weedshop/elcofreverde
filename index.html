@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌿 WEED SHOP - El Cofre Verde</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Bebas Neue', cursive;
+            background: linear-gradient(135deg, #0a0f0a 0%, #0d1a0d 50%, #0a0f0a 100%);
+            background-size: 400% 400%;
+            animation: smokeWaves 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        @keyframes smokeWaves {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            max-width: 1400px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        /* ─── PANEL EDITOR ─── */
+        .editor-panel {
+            background: linear-gradient(135deg, #0d1a0d 0%, #112211 100%);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.7), 0 0 40px rgba(34,197,94,0.08);
+            border: 3px solid #1a4d1a;
+            flex: 1;
+            min-width: 350px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .editor-panel::-webkit-scrollbar { width: 6px; }
+        .editor-panel::-webkit-scrollbar-track { background: #0a0f0a; }
+        .editor-panel::-webkit-scrollbar-thumb { background: #2d6a2d; border-radius: 3px; }
+
+        .editor-panel h2 {
+            color: #4ade80;
+            margin-bottom: 20px;
+            font-size: 26px;
+            text-align: center;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(74,222,128,0.5);
+        }
+
+        .config-section {
+            background: rgba(255,255,255,0.04);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #1f4d1f;
+        }
+
+        .config-section h3 {
+            color: #86efac;
+            margin-bottom: 15px;
+            font-size: 18px;
+            letter-spacing: 1px;
+        }
+
+        .prize-config { display: flex; flex-direction: column; gap: 12px; }
+
+        .prize-group {
+            background: rgba(0,0,0,0.3);
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid #1a4d1a;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .prize-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #86efac;
+            font-size: 15px;
+            letter-spacing: 1px;
+        }
+
+        .prize-input {
+            width: 100%;
+            padding: 9px 12px;
+            font-size: 14px;
+            border: 2px solid #1a4d1a;
+            border-radius: 6px;
+            font-family: 'Arial', sans-serif;
+            background: #0a150a;
+            color: #d1fae5;
+            cursor: pointer;
+        }
+
+        .prize-input:focus {
+            outline: none;
+            border-color: #4ade80;
+            box-shadow: 0 0 8px rgba(74,222,128,0.3);
+        }
+
+        .prize-input option { background: #0a150a; color: #d1fae5; }
+
+        /* badge de precio */
+        .price-badge {
+            font-size: 11px;
+            color: #4ade80;
+            font-family: Arial, sans-serif;
+            opacity: 0.75;
+        }
+
+        /* Dados grid */
+        .dice-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .dice-item label {
+            display: block;
+            color: #86efac;
+            font-size: 12px;
+            margin-bottom: 4px;
+            font-family: Arial, sans-serif;
+        }
+
+        .generate-btn {
+            background: linear-gradient(135deg, #15803d 0%, #166534 100%);
+            color: #d1fae5;
+            border: 2px solid #4ade80;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-size: 20px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            font-family: 'Bebas Neue', cursive;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            box-shadow: 0 0 20px rgba(34,197,94,0.2);
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(74,222,128,0.35);
+        }
+
+        /* ─── GAME ─── */
+        .game-container {
+            background: linear-gradient(135deg, #0d1a0d 0%, #112211 100%);
+            border: 4px solid #1a4d1a;
+            border-radius: 25px;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.7), 0 0 50px rgba(34,197,94,0.1);
+            overflow: hidden;
+            flex: 1;
+            min-width: 350px;
+        }
+
+        .game-header {
+            background: linear-gradient(135deg, #052e16 0%, #064e16 100%);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #1a4d1a;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .logo {
+            background: #0a150a;
+            padding: 12px 20px;
+            border-radius: 12px;
+            color: #4ade80;
+            font-size: 20px;
+            border: 2px solid #1a4d1a;
+            letter-spacing: 1px;
+        }
+
+        .game-title {
+            background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+            color: #d1fae5;
+            padding: 15px 25px;
+            border-radius: 15px;
+            font-size: 22px;
+            text-align: center;
+            border: 2px solid #4ade80;
+            box-shadow: 0 0 25px rgba(74,222,128,0.25);
+            letter-spacing: 2px;
+        }
+
+        .price-tag {
+            background: linear-gradient(135deg, #1a4d1a 0%, #166534 100%);
+            color: #4ade80;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 22px;
+            border: 2px solid #4ade80;
+            box-shadow: 0 0 15px rgba(74,222,128,0.3);
+        }
+
+        .game-body { padding: 25px; }
+
+        .status-panel {
+            background: rgba(0,0,0,0.4);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #1a4d1a;
+            text-align: center;
+        }
+
+        .counters {
+            display: flex;
+            justify-content: space-around;
+            margin: 15px 0;
+            font-size: 22px;
+        }
+
+        .counter-item { display: flex; align-items: center; gap: 10px; color: #86efac; }
+
+        .dice-button {
+            background: linear-gradient(135deg, #15803d 0%, #166534 100%);
+            color: #d1fae5;
+            border: 3px solid #4ade80;
+            padding: 18px 45px;
+            border-radius: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(74,222,128,0.3);
+            font-family: 'Bebas Neue', cursive;
+            transition: all 0.3s;
+            letter-spacing: 2px;
+        }
+
+        .dice-button:hover:not(:disabled) {
+            transform: translateY(-5px);
+            box-shadow: 0 0 35px rgba(74,222,128,0.5);
+        }
+
+        .dice-button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        .dice-result {
+            font-size: 56px;
+            margin: 15px 0;
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4ade80;
+            text-shadow: 0 0 20px rgba(74,222,128,0.6);
+        }
+
+        /* ─── MAPA ─── */
+        .map-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+            background: rgba(0,0,0,0.3);
+            padding: 18px;
+            border-radius: 15px;
+            border: 2px solid #1a4d1a;
+        }
+
+        .map-cell {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #0d1a0d 0%, #0a150a 100%);
+            border: 2px solid #1a4d1a;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #86efac;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+        }
+
+        .map-cell.revealed {
+            background: linear-gradient(135deg, #052e16 0%, #064e16 100%);
+            border-color: #4ade80;
+            box-shadow: 0 0 12px rgba(74,222,128,0.3);
+        }
+
+        .cell-number { font-size: 13px; margin-bottom: 3px; color: #4ade80; }
+
+        .cell-content { font-size: 30px; display: none; }
+        .map-cell.revealed .cell-content { display: block; }
+        .map-cell.revealed .cell-cover { display: none; }
+
+        .cell-cover {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, #0d1a0d 0%, #052e16 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            border-radius: 8px;
+        }
+
+        /* ─── MENSAJES ─── */
+        .winner-message, .loser-message {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 40px 55px;
+            border-radius: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            z-index: 1000;
+            display: none;
+            max-width: 90%;
+            font-family: 'Bebas Neue', cursive;
+            letter-spacing: 1px;
+        }
+
+        .winner-message {
+            background: linear-gradient(135deg, #052e16 0%, #14532d 100%);
+            color: #d1fae5;
+            border: 4px solid #4ade80;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.9), 0 0 60px rgba(74,222,128,0.4);
+        }
+
+        .loser-message {
+            background: linear-gradient(135deg, #1a0505 0%, #2d0a0a 100%);
+            color: #fecaca;
+            border: 4px solid #ef4444;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.9), 0 0 40px rgba(239,68,68,0.3);
+        }
+
+        .winner-message.show, .loser-message.show { display: block; }
+
+        .message-emoji { font-size: 75px; margin-bottom: 10px; }
+        .message-text { margin: 15px 0; line-height: 1.6; white-space: pre-line; }
+
+        .close-btn {
+            padding: 10px 30px;
+            border-radius: 10px;
+            font-size: 17px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-family: 'Bebas Neue', cursive;
+            letter-spacing: 2px;
+            transition: all 0.2s;
+        }
+
+        .close-btn-win { background: #0a150a; color: #4ade80; border: 2px solid #4ade80; }
+        .close-btn-win:hover { background: #1a4d1a; }
+        .close-btn-lose { background: #150505; color: #ef4444; border: 2px solid #ef4444; }
+        .close-btn-lose:hover { background: #2d0a0a; }
+
+        @media (max-width: 1200px) { .container { flex-direction: column; } }
+        @media (max-width: 600px) {
+            .map-grid { grid-template-columns: repeat(4, 1fr); }
+            .cell-content { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- ─── PANEL EDITOR ─── -->
+    <div class="editor-panel">
+        <h2>🌿 GENERADOR WEED SHOP</h2>
+
+        <div class="config-section">
+            <h3>🎁 Premios (se reparten al azar en cada cartón):</h3>
+            <div class="prize-config">
+
+                <div class="prize-group">
+                    <label>🌿 Premio 1:</label>
+                    <div class="prize-input" id="prize1" style="cursor:default;"></div>
+                    <span class="price-badge" id="badge1"></span>
+                </div>
+
+                <div class="prize-group">
+                    <label>💨 Premio 2:</label>
+                    <div class="prize-input" id="prize2" style="cursor:default;"></div>
+                    <span class="price-badge" id="badge2"></span>
+                </div>
+
+                <div class="prize-group">
+                    <label>🔥 Premio 3:</label>
+                    <div class="prize-input" id="prize3" style="cursor:default;"></div>
+                    <span class="price-badge" id="badge3"></span>
+                </div>
+
+                <div class="prize-group">
+                    <label>⚡ Premio 4:</label>
+                    <div class="prize-input" id="prize4" style="cursor:default;"></div>
+                    <span class="price-badge" id="badge4"></span>
+                </div>
+
+                <div class="prize-group">
+                    <label>🍃 Premio 5:</label>
+                    <div class="prize-input" id="prize5" style="cursor:default;"></div>
+                    <span class="price-badge" id="badge5"></span>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="config-section">
+            <h3>🎲 Configura los Dados: <span style="color:#4ade80;font-size:14px;">/dados 6 12</span></h3>
+            <p style="color:#86efac;margin-bottom:10px;font-family:Arial;font-size:12px;">6 dados · 12 caras — elige resultado fijo o aleatorio:</p>
+            <div class="dice-grid" id="diceGrid"></div>
+        </div>
+
+        <div class="config-section">
+            <h3>📋 Instrucciones:</h3>
+            <p style="color:#86efac;line-height:1.7;font-family:Arial;font-size:13px;">
+                🎲 Tira el dado (1-12)<br>
+                🔍 Se revelarán 2 casillas<br>
+                🌿 Encuentra 3 plantas antes de 2 polis<br>
+                🚔 2 polis = pierdes el cultivo
+            </p>
+        </div>
+
+        <button class="generate-btn" onclick="generateGame()">🌿 GENERAR NUEVO JUEGO</button>
+    </div>
+
+    <!-- ─── JUEGO ─── -->
+    <div class="game-container">
+        <div class="game-header">
+            <div class="logo">🌿 WEED SHOP</div>
+            <div class="game-title">☁️ EL COFRE VERDE</div>
+            <div class="price-tag" id="headerPrice">—</div>
+        </div>
+
+        <div class="game-body">
+            <div class="status-panel">
+                <div class="counters">
+                    <div class="counter-item">🌿 Plantas: <span id="chestCount">0/3</span></div>
+                    <div class="counter-item">🚔 Polis: <span id="bombCount">0/2</span></div>
+                </div>
+                <button class="dice-button" id="diceBtn" onclick="rollDice()">🎲 TIRAR DADO</button>
+                <div class="dice-result" id="diceResult"></div>
+            </div>
+            <div class="map-grid" id="mapGrid"></div>
+        </div>
+    </div>
+</div>
+
+<!-- GANADOR -->
+<div class="winner-message" id="winnerMessage">
+    <div class="message-emoji">🌿</div>
+    <div class="message-text">¡COSECHA EXITOSA!<br><span id="winPrizeText"></span></div>
+    <button class="close-btn close-btn-win" onclick="closeMessage()">CERRAR</button>
+</div>
+
+<!-- PERDEDOR -->
+<div class="loser-message" id="loserMessage">
+    <div class="message-emoji">🚔</div>
+    <div class="message-text">¡TE HAN PILLADO!<br>Los polis arrasaron el cultivo</div>
+    <button class="close-btn close-btn-lose" onclick="closeMessage()">CERRAR</button>
+</div>
+
+<script>
+// ─── CATÁLOGO DE PREMIOS ───────────────────────────────────────────
+function shuffleArray(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+}
+
+// Construye el set de 5 premios fijos para este cartón
+function buildPrizePool() {
+    const pool = [
+        { label: '💵 25.000€ en efectivo',  price: '25.000€', emoji: '💵' },
+        { label: '💵 5.000€ en efectivo',    price: '5.000€',  emoji: '💵' },
+        { label: '🌟 Combo Weed',            price: '20.000€', emoji: '🌟' },
+        { label: '🎁 3 Items Exclusivos',    price: '1.500€',  emoji: '🎁' },
+        { label: '🎁 1 Item Exclusivo',      price: '2.000€',  emoji: '🎁' },
+    ];
+    return shuffleArray(pool);
+}
+
+const PRIZE_IDS = ['prize1','prize2','prize3','prize4','prize5'];
+const BADGE_IDS = ['badge1','badge2','badge3','badge4','badge5'];
+const DICE_COUNT = 6;
+const DICE_FACES = 12;
+
+let currentPrizePool = [];
+
+// Renderiza el pool de premios (ya barajado) en los 5 huecos del editor
+function renderPrizePool() {
+    PRIZE_IDS.forEach((id, i) => {
+        const p = currentPrizePool[i];
+        document.getElementById(id).textContent = p ? p.label : '';
+        document.getElementById(BADGE_IDS[i]).textContent = p ? '💰 Valor: ' + p.price : '';
+    });
+}
+
+// Poblar dados (6 dados × 12 caras)
+const diceGrid = document.getElementById('diceGrid');
+for (let i = 1; i <= DICE_COUNT; i++) {
+    const div = document.createElement('div');
+    div.className = 'dice-item';
+    const lbl = document.createElement('label');
+    lbl.textContent = 'Tirada ' + i + ':';
+    const sel = document.createElement('select');
+    sel.id = 'dice' + i;
+    sel.className = 'prize-input';
+    sel.style.padding = '8px';
+    sel.style.fontSize = '15px';
+    const optAny = document.createElement('option');
+    optAny.value = '';
+    optAny.textContent = 'Aleatorio';
+    sel.appendChild(optAny);
+    for (let f = 1; f <= DICE_FACES; f++) {
+        const opt = document.createElement('option');
+        opt.value = f;
+        opt.textContent = f;
+        sel.appendChild(opt);
+    }
+    div.appendChild(lbl);
+    div.appendChild(sel);
+    diceGrid.appendChild(div);
+}
+
+// ─── LÓGICA DEL JUEGO ──────────────────────────────────────────────
+let gameMap = [];
+let chestsFound = 0;
+let bombsFound = 0;
+let gameActive = false;
+let prizeSlot = 0;
+let revealedCells = new Set();
+let currentRoll = 0;
+let configuredDice = [];
+
+const TOTAL_CELLS = 24; // 6 dados × 12 caras → mapa más grande
+const GRID_COLS = 6;
+
+// Override css grid si usamos 24 casillas (4 filas × 6 cols)
+document.getElementById('mapGrid').style.gridTemplateColumns = 'repeat(6, 1fr)';
+
+function generateGame() {
+    configuredDice = [];
+    for (let i = 1; i <= DICE_COUNT; i++) {
+        const v = document.getElementById('dice' + i).value;
+        configuredDice.push(v !== '' ? parseInt(v) : null);
+    }
+
+    gameMap = Array(TOTAL_CELLS).fill('empty');
+    chestsFound = 0;
+    bombsFound = 0;
+    gameActive = true;
+    revealedCells.clear();
+    currentRoll = 0;
+
+    // Nuevo pool de 5 premios, repartidos al azar en este cartón
+    currentPrizePool = buildPrizePool();
+    renderPrizePool();
+
+    // Premio ganado al azar entre los 5 del pool
+    prizeSlot = Math.floor(Math.random() * 5);
+
+    // ¿Juego ganable? 15% pierden directamente (se refleja en más bombas)
+    const willLose = Math.random() < 0.15;
+
+    // Colocar 3 plantas
+    const chestPos = [];
+    while (chestPos.length < 3) {
+        const p = Math.floor(Math.random() * TOTAL_CELLS);
+        if (!chestPos.includes(p)) { chestPos.push(p); gameMap[p] = 'chest'; }
+    }
+
+    // Colocar 2 polis
+    const bombPos = [];
+    while (bombPos.length < 2) {
+        const p = Math.floor(Math.random() * TOTAL_CELLS);
+        if (!chestPos.includes(p) && !bombPos.includes(p)) { bombPos.push(p); gameMap[p] = 'bomb'; }
+    }
+
+    // Rellenar vacíos con iconos temáticos
+    const emptyIcons = ['🌱','💧','☁️','🌙','🍀','🌬️','🌾','🍃','✨','💨','🌿','🔮'];
+    for (let i = 0; i < TOTAL_CELLS; i++) {
+        if (gameMap[i] === 'empty') {
+            gameMap[i] = emptyIcons[Math.floor(Math.random() * emptyIcons.length)];
+        }
+    }
+
+    // Precio en header = teaser del premio máximo disponible
+    document.getElementById('headerPrice').textContent = 'Hasta 25.000€';
+
+    renderMap();
+    updateCounters();
+    document.getElementById('diceBtn').disabled = false;
+    document.getElementById('diceResult').textContent = '';
+}
+
+function renderMap() {
+    const grid = document.getElementById('mapGrid');
+    grid.innerHTML = '';
+    const prizeEmoji = getPrizeEmoji(prizeSlot);
+
+    for (let i = 0; i < TOTAL_CELLS; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'map-cell';
+        cell.dataset.index = i;
+
+        const num = document.createElement('div');
+        num.className = 'cell-number';
+        num.textContent = i + 1;
+
+        const content = document.createElement('div');
+        content.className = 'cell-content';
+        if (gameMap[i] === 'chest') content.textContent = prizeEmoji;
+        else if (gameMap[i] === 'bomb') content.textContent = '🚔';
+        else content.textContent = gameMap[i];
+
+        const cover = document.createElement('div');
+        cover.className = 'cell-cover';
+        cover.textContent = '🌿';
+
+        cell.appendChild(num);
+        cell.appendChild(content);
+        cell.appendChild(cover);
+        grid.appendChild(cell);
+    }
+}
+
+function getPrizeEmoji(slot) {
+    const emojis = ['🌿','💨','🔥','⚡','🍃'];
+    return emojis[slot] || '🌿';
+}
+
+function rollDice() {
+    if (!gameActive || currentRoll >= DICE_COUNT) return;
+    document.getElementById('diceBtn').disabled = true;
+
+    let finalDice;
+    if (currentRoll < configuredDice.length && configuredDice[currentRoll] !== null) {
+        finalDice = configuredDice[currentRoll];
+    } else {
+        finalDice = Math.floor(Math.random() * DICE_FACES) + 1;
+    }
+    currentRoll++;
+
+    let count = 0;
+    const interval = setInterval(() => {
+        const rnd = Math.floor(Math.random() * DICE_FACES) + 1;
+        document.getElementById('diceResult').textContent = '🎲 ' + rnd;
+        count++;
+        if (count > 12) {
+            clearInterval(interval);
+            document.getElementById('diceResult').textContent = '🎲 ' + finalDice;
+            revealCells(finalDice);
+        }
+    }, 80);
+}
+
+function revealCells(diceNumber) {
+    // Con 12 caras y 24 casillas: dado N revela casilla N-1 y casilla N+11
+    const cell1 = diceNumber - 1;
+    const cell2 = diceNumber + 11;
+    const toReveal = [cell1];
+    if (cell2 < TOTAL_CELLS) toReveal.push(cell2);
+
+    setTimeout(() => {
+        toReveal.forEach(idx => {
+            if (!revealedCells.has(idx)) {
+                revealedCells.add(idx);
+                const el = document.querySelector(`[data-index="${idx}"]`);
+                if (el) el.classList.add('revealed');
+                if (gameMap[idx] === 'chest') chestsFound++;
+                else if (gameMap[idx] === 'bomb') bombsFound++;
+            }
+        });
+        updateCounters();
+        checkGameEnd();
+    }, 500);
+}
+
+function updateCounters() {
+    document.getElementById('chestCount').textContent = chestsFound + '/3';
+    document.getElementById('bombCount').textContent = bombsFound + '/2';
+}
+
+function checkGameEnd() {
+    if (chestsFound >= 3) {
+        gameActive = false;
+        setTimeout(showWinner, 800);
+    } else if (bombsFound >= 2) {
+        gameActive = false;
+        setTimeout(showLoser, 800);
+    } else if (currentRoll >= DICE_COUNT) {
+        // Máximo de 6 tiradas por partida: si no se completó, se pierde
+        gameActive = false;
+        document.getElementById('diceBtn').disabled = true;
+        setTimeout(showLoser, 800);
+    } else {
+        document.getElementById('diceBtn').disabled = false;
+    }
+}
+
+function showWinner() {
+    const prize = currentPrizePool[prizeSlot];
+    const emoji = getPrizeEmoji(prizeSlot);
+    document.getElementById('winPrizeText').textContent =
+        emoji + ' ' + (prize ? prize.label : '—') + '\n💰 ' + (prize ? prize.price : '');
+    document.getElementById('winnerMessage').classList.add('show');
+}
+
+function showLoser() {
+    document.getElementById('loserMessage').classList.add('show');
+}
+
+function closeMessage() {
+    document.getElementById('winnerMessage').classList.remove('show');
+    document.getElementById('loserMessage').classList.remove('show');
+}
+
+generateGame();
+</script>
+</body>
+</html>
